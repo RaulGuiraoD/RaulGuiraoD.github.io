@@ -507,13 +507,20 @@ footer span { color: var(--cyan); }
       <!-- MARKETLIST -->
       <article class="card project reveal" data-spot style="--d:.1s">
         <span class="p-num" aria-hidden="true">02</span>
-        <div class="p-top"><p class="kind" data-i18n="market.kind">Proyecto personal · mobile-first</p></div>
+        <div class="p-top">
+          <p class="kind" data-i18n="market.kind">Proyecto personal · Android e iPhone</p>
+          <span class="status"><i></i><span data-i18n="live">En línea</span></span>
+        </div>
         <h3>MarketList</h3>
-        <p class="desc" data-i18n="market.desc">Lista de la compra pensada para el móvil que aprende de tus hábitos. Ordena los productos por secciones del supermercado, propone la categoría de cada uno, permite ir tachando dentro de la tienda y resume cuánto se gasta cada mes. <br><br>Dentro de poco realizaré una actualización general para que sea una aplicación móvil, ya que actualmente está diseñada en formato web.</p>
+        <p class="desc" data-i18n="market.desc">Lista de la compra que se ordena como el supermercado. Coloca cada producto en su zona, recuerda lo que sueles comprar, guarda el historial y resume el gasto por mes y por tienda. Es gratuita, sin registro ni anuncios, y funciona sin conexión.<br><br>Empezó como una web en Django para mi pareja y la acabó usando mi familia. La versión 1.0 es una app en Kotlin con un solo código: en Android se descarga como APK y en iPhone se instala desde Safari.</p>
         <ul class="tags" aria-label="Stack">
-          <li>Python</li><li>Django 5.0</li><li>JavaScript ES6+</li><li>Bootstrap 5</li><li>Mobile-first</li>
+          <li>Kotlin</li><li>Compose Multiplatform</li><li>Kotlin/Wasm</li><li>Android</li><li>PWA</li><li>GitHub Actions</li>
         </ul>
-        <div class="links"><a class="link" href="https://github.com/RaulGuiraoD/SwiftList" target="_blank" rel="noopener">⬡ GitHub ↗</a></div>
+        <div class="links">
+          <a class="link" href="https://raulguiraod.github.io/MarketList/instalar.html" target="_blank" rel="noopener"><span data-i18n="market.install">Descargar la app</span> ↗</a>
+          <a class="link" href="https://raulguiraod.github.io/MarketList/" target="_blank" rel="noopener"><span data-i18n="market.open">Abrir en el navegador</span> ↗</a>
+          <a class="link" href="https://github.com/RaulGuiraoD/MarketList" target="_blank" rel="noopener">⬡ GitHub ↗</a>
+        </div>
       </article>
 
       <!-- PSA VAULTED -->
@@ -650,8 +657,9 @@ footer span { color: var(--cyan); }
 "stokka.desc":"Inventory management platform for several companies at once: each company works in its own space, isolated from the rest, as if it had its own application. It includes a dashboard with real-time charts, hierarchical roles (Owner, Admin and Operator), a full audit history, automatic CSV backups, a payment gateway (test mode) and a theme engine to customize each company.",
 "stokka.ch":"What took the most work was the inventory and its history, so every movement is recorded accurately; the role system, which I now find much clearer; and the separation between companies, so each one runs as an independent application.",
 "stokka.demo":"Live demo",
-"market.kind":"Personal project · mobile-first",
-"market.desc":"A shopping list built for the phone that learns your habits. It sorts products by supermarket aisle, suggests a category for each one, lets you cross items off while you're in the store and sums up what you spend each month.<br><br>A general update is coming soon to turn it into a mobile app, since it is currently built as a web app.",
+"market.kind":"Personal project · Android and iPhone",
+"market.desc":"A shopping list that sorts itself like the supermarket. It puts each product in its aisle, remembers what you usually buy, keeps your history and sums up spending by month and by store. It's free, with no sign-up or ads, and it works offline.<br><br>It started as a Django web app for my partner, and my family ended up using it too. Version 1.0 is a Kotlin app with a single codebase: on Android you download the APK, and on iPhone you install it from Safari.",
+"market.install":"Get the app","market.open":"Open in browser",
 "vault.kind":"DAM final project · 2026–2027",
 "vault.badge":"Coming soon",
 "vault.desc":"An app for collectors: a place to organize and showcase a collection, plus an open second-hand marketplace to buy and sell. Somewhere between Wakhoom, ManaBox and Wallapop, but for many kinds of collection: trading cards, TCG, manga, figures, books and comics.",
