@@ -339,6 +339,7 @@ section { max-width: 1100px; margin: 0 auto; padding: 5.5rem 0 3rem; }
 .kind { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.1em; color: var(--magenta); text-transform: uppercase; }
 .status { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.1em; display: inline-flex; align-items: center; gap: 0.4rem; color: var(--green); border: 1px solid rgba(var(--c-green), 0.4); padding: 0.1rem 0.6rem; }
 .status i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: pulse 2s infinite; }
+.status.honor { color: var(--yellow); border-color: rgba(var(--c-yellow), 0.4); }
 .status.soon { color: var(--yellow); border-color: rgba(var(--c-yellow), 0.4); }
 .project h3 { font-family: var(--heading); font-size: clamp(1.4rem, 3vw, 1.9rem); color: var(--strong); }
 .project p.desc { color: var(--text2); font-size: 1.02rem; max-width: 72ch; }
@@ -761,6 +762,7 @@ footer span { color: var(--cyan); }
           <div class="p-top">
             <p class="kind" data-i18n="stokka.kind">TFG de DAW · con Pedro Luis Sánchez</p>
             <span class="status"><i></i><span data-i18n="live">En línea</span></span>
+            <span class="status honor" data-i18n="stokka.honor">★ 10 · Mención Honorífica</span>
           </div>
           <h3>STOKKA</h3>
           <p class="desc" data-i18n="stokka.desc">Plataforma de gestión de inventarios para varias empresas a la vez: cada empresa trabaja en su propio espacio, aislado del resto, como si tuviera su propia aplicación. Incluye un panel con gráficos en tiempo real, roles jerárquicos (Dueño, Admin y Operario), historial de auditoría completo, copias de seguridad automáticas en CSV, una pasarela de pago (de pruebas) y un motor de temas para personalizar cada empresa.</p>
@@ -864,7 +866,7 @@ footer span { color: var(--cyan); }
         <ul class="t-list">
           <li data-i18n="daw.b1">Grado Superior en Desarrollo de Aplicaciones Web</li>
           <li data-i18n="daw.b2">Java, PHP, MySQL, HTML5, CSS y JS en clase; Python y Django en las prácticas</li>
-          <li data-i18n="daw.b3">TFG: Stokka</li>
+          <li data-i18n="daw.b3">TFG: Stokka, 10 con Mención Honorífica</li>
         </ul>
       </li>
       <li class="t-item minor reveal">
@@ -878,7 +880,7 @@ footer span { color: var(--cyan); }
       </li>
       <li class="t-item minor reveal">
         <p class="t-date">2021 — 2022</p>
-        <p class="t-org">Club Deportivo Montecanal</p>
+        <p class="t-org">Centro Deportivo Montecanal</p>
         <h3 class="t-role" data-i18n="club.role">Atención al Cliente / Recepcionista</h3>
         <ul class="t-list">
           <li data-i18n="club.b1">Gestión de reservas de instalaciones deportivas</li>
@@ -942,6 +944,7 @@ footer span { color: var(--cyan); }
 "proj.lead":"Things I've built, and one that's on its way.",
 "live":"Live",
 "more.open":"See the technical challenge","more.close":"Hide the technical challenge",
+"stokka.honor":"★ 10/10 · Honors",
 "stokka.kind":"DAW final project · with Pedro Luis Sánchez",
 "stokka.desc":"Inventory management platform for several companies at once: each company works in its own space, isolated from the rest, as if it had its own application. It includes a dashboard with real-time charts, hierarchical roles (Owner, Admin and Operator), a full audit history, automatic CSV backups, a payment gateway (test mode) and a theme engine to customize each company.",
 "stokka.ch":"What took the most work was the inventory and its history, so every movement is recorded accurately; the role system, which I now find much clearer; and the separation between companies, so each one runs as an independent application.",
@@ -969,7 +972,7 @@ footer span { color: var(--cyan); }
 "daw.role":"Higher Technician in Web Application Development (DAW)",
 "daw.b1":"Higher vocational degree in Web Application Development",
 "daw.b2":"Java, PHP, MySQL, HTML5, CSS and JS in class; Python and Django during the placement",
-"daw.b3":"Final project: Stokka",
+"daw.b3":"Final project: Stokka, 10/10 with honors",
 "log.role":"Logistics Operator",
 "log.b1":"Order picking with PDA terminals",
 "log.b2":"Operating logistics machinery and keeping the warehouse organized",
