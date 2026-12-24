@@ -361,7 +361,16 @@ section { max-width: 1100px; margin: 0 auto; padding: 5.5rem 0 3rem; }
 .project.featured { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 1.4rem 2.6rem; align-items: center; }
 .p-body { display: flex; flex-direction: column; gap: 0.9rem; min-width: 0; }
 .shots { display: grid; gap: 0.8rem; position: relative; }
-.shots.phones { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.carousel { min-width: 0; }
+.shots.phones { grid-auto-flow: column; grid-auto-columns: calc((100% - 1.6rem) / 3); align-items: start; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 6px 14px; scroll-padding-inline: 6px; scrollbar-width: none; }
+.shots.phones::-webkit-scrollbar { display: none; }
+.phones .shot { scroll-snap-align: start; text-decoration: none; }
+.phones .shot span { display: block; padding: 0.4rem 0.2rem; text-align: center; font-size: 0.7rem; line-height: 1.25; color: var(--text); min-height: 2.5em; }
+.car-nav { display: flex; justify-content: center; align-items: center; gap: 1rem; font-size: 0.8rem; color: var(--text); }
+.car-nav button { width: 40px; height: 40px; background: none; border: 1px solid var(--border2); border-radius: 50%; color: inherit; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.car-nav button:hover:not(:disabled) { border-color: var(--cyan); }
+.car-nav button:disabled { opacity: 0.35; cursor: default; }
+.car-nav span { min-width: 6.5em; text-align: center; }
 .shot { display: block; border: 1px solid var(--border2); overflow: hidden; transition: transform 0.35s var(--ease), border-color 0.3s; }
 .shot:hover { transform: translateY(-4px); border-color: var(--cyan); }
 .shot img { display: block; width: 100%; height: auto; }
@@ -542,8 +551,8 @@ footer span { color: var(--cyan); }
 [data-theme="rustico"] .project p.desc { font-size:1.1rem }
 [data-theme="rustico"] .shot { border:7px solid #fffdf6;border-bottom-width:16px;box-shadow:0 3px 10px rgba(70,42,14,.3);transform:rotate(-1.2deg) }
 [data-theme="rustico"] .shots.phones .shot { border-width:5px 5px 14px;border-radius:2px }
-[data-theme="rustico"] .shots.phones .shot:nth-child(2) { transform:rotate(.9deg) translateY(7px) }
-[data-theme="rustico"] .shots.phones .shot:nth-child(3) { transform:rotate(-.6deg) }
+[data-theme="rustico"] .shots.phones .shot:nth-child(3n+2) { transform:rotate(.9deg) translateY(7px) }
+[data-theme="rustico"] .shots.phones .shot:nth-child(3n) { transform:rotate(-.6deg) }
 [data-theme="rustico"] .shot:hover, [data-theme="rustico"] .shots.phones .shot:hover { transform:rotate(0) scale(1.02);border-color:#fffdf6 }
 [data-theme="rustico"] .vault { background:#eef0de;box-shadow:none;border:2px dashed rgba(125,82,8,.5) }
 [data-theme="rustico"] .vault:hover { background:#eef0de;box-shadow:none }
@@ -800,10 +809,26 @@ footer span { color: var(--cyan); }
             <a class="link" href="https://github.com/RaulGuiraoD/MarketList" target="_blank" rel="noopener">⬡ GitHub ↗</a>
           </div>
         </div>
-        <div class="shots phones">
-          <a class="shot" href="assets/marketlist-inicio.webp" target="_blank" rel="noopener"><img src="assets/marketlist-inicio.webp" width="585" height="1140" loading="lazy" alt="Inicio de MarketList, con las listas abiertas" data-i18n-alt="alt.ml1"></a>
-          <a class="shot" href="assets/marketlist-lista.webp" target="_blank" rel="noopener"><img src="assets/marketlist-lista.webp" width="585" height="1140" loading="lazy" alt="Lista de la compra agrupada por zonas del supermercado" data-i18n-alt="alt.ml2"></a>
-          <a class="shot" href="assets/marketlist-estadisticas.webp" target="_blank" rel="noopener"><img src="assets/marketlist-estadisticas.webp" width="585" height="1140" loading="lazy" alt="Gasto mensual y presupuesto en MarketList" data-i18n-alt="alt.ml3"></a>
+        <div class="carousel">
+          <div class="shots phones" tabindex="0">
+            <a class="shot" href="assets/marketlist-inicio.webp" target="_blank" rel="noopener"><img src="assets/marketlist-inicio.webp" width="585" height="1140" loading="lazy" alt="MarketList: Inicio" data-i18n-alt="shot.ml.inicio.alt"><span data-i18n="shot.ml.inicio">Inicio</span></a>
+            <a class="shot" href="assets/marketlist-lista.webp" target="_blank" rel="noopener"><img src="assets/marketlist-lista.webp" width="585" height="1140" loading="lazy" alt="MarketList: Lista por zonas" data-i18n-alt="shot.ml.lista.alt"><span data-i18n="shot.ml.lista">Lista por zonas</span></a>
+            <a class="shot" href="assets/marketlist-estadisticas.webp" target="_blank" rel="noopener"><img src="assets/marketlist-estadisticas.webp" width="585" height="1140" loading="lazy" alt="MarketList: Estadísticas" data-i18n-alt="shot.ml.estadisticas.alt"><span data-i18n="shot.ml.estadisticas">Estadísticas</span></a>
+            <a class="shot" href="assets/marketlist-sugerencias.webp" target="_blank" rel="noopener"><img src="assets/marketlist-sugerencias.webp" width="585" height="1140" loading="lazy" alt="MarketList: Sugerencias" data-i18n-alt="shot.ml.sugerencias.alt"><span data-i18n="shot.ml.sugerencias">Sugerencias</span></a>
+            <a class="shot" href="assets/marketlist-familia.webp" target="_blank" rel="noopener"><img src="assets/marketlist-familia.webp" width="585" height="1140" loading="lazy" alt="MarketList: Familia" data-i18n-alt="shot.ml.familia.alt"><span data-i18n="shot.ml.familia">Familia</span></a>
+            <a class="shot" href="assets/marketlist-unirse.webp" target="_blank" rel="noopener"><img src="assets/marketlist-unirse.webp" width="585" height="1140" loading="lazy" alt="MarketList: Unirse" data-i18n-alt="shot.ml.unirse.alt"><span data-i18n="shot.ml.unirse">Unirse</span></a>
+            <a class="shot" href="assets/marketlist-frecuentes.webp" target="_blank" rel="noopener"><img src="assets/marketlist-frecuentes.webp" width="585" height="1140" loading="lazy" alt="MarketList: Frecuentes" data-i18n-alt="shot.ml.frecuentes.alt"><span data-i18n="shot.ml.frecuentes">Frecuentes</span></a>
+            <a class="shot" href="assets/marketlist-orden.webp" target="_blank" rel="noopener"><img src="assets/marketlist-orden.webp" width="585" height="1140" loading="lazy" alt="MarketList: Ordenar" data-i18n-alt="shot.ml.orden.alt"><span data-i18n="shot.ml.orden">Ordenar</span></a>
+            <a class="shot" href="assets/marketlist-zona.webp" target="_blank" rel="noopener"><img src="assets/marketlist-zona.webp" width="585" height="1140" loading="lazy" alt="MarketList: Corregir zona" data-i18n-alt="shot.ml.zona.alt"><span data-i18n="shot.ml.zona">Corregir zona</span></a>
+            <a class="shot" href="assets/marketlist-tachar.webp" target="_blank" rel="noopener"><img src="assets/marketlist-tachar.webp" width="585" height="1140" loading="lazy" alt="MarketList: Tachar" data-i18n-alt="shot.ml.tachar.alt"><span data-i18n="shot.ml.tachar">Tachar</span></a>
+            <a class="shot" href="assets/marketlist-pendientes.webp" target="_blank" rel="noopener"><img src="assets/marketlist-pendientes.webp" width="585" height="1140" loading="lazy" alt="MarketList: Lo que falta" data-i18n-alt="shot.ml.pendientes.alt"><span data-i18n="shot.ml.pendientes">Lo que falta</span></a>
+            <a class="shot" href="assets/marketlist-tiendas.webp" target="_blank" rel="noopener"><img src="assets/marketlist-tiendas.webp" width="585" height="1140" loading="lazy" alt="MarketList: Tiendas" data-i18n-alt="shot.ml.tiendas.alt"><span data-i18n="shot.ml.tiendas">Tiendas</span></a>
+            <a class="shot" href="assets/marketlist-tienda.webp" target="_blank" rel="noopener"><img src="assets/marketlist-tienda.webp" width="585" height="1140" loading="lazy" alt="MarketList: Nueva tienda" data-i18n-alt="shot.ml.tienda.alt"><span data-i18n="shot.ml.tienda">Nueva tienda</span></a>
+            <a class="shot" href="assets/marketlist-historial.webp" target="_blank" rel="noopener"><img src="assets/marketlist-historial.webp" width="585" height="1140" loading="lazy" alt="MarketList: Historial" data-i18n-alt="shot.ml.historial.alt"><span data-i18n="shot.ml.historial">Historial</span></a>
+            <a class="shot" href="assets/marketlist-gasto.webp" target="_blank" rel="noopener"><img src="assets/marketlist-gasto.webp" width="585" height="1140" loading="lazy" alt="MarketList: Gasto por tienda" data-i18n-alt="shot.ml.gasto.alt"><span data-i18n="shot.ml.gasto">Gasto por tienda</span></a>
+            <a class="shot" href="assets/marketlist-productos.webp" target="_blank" rel="noopener"><img src="assets/marketlist-productos.webp" width="585" height="1140" loading="lazy" alt="MarketList: Catálogo" data-i18n-alt="shot.ml.productos.alt"><span data-i18n="shot.ml.productos">Catálogo</span></a>
+          </div>
+          <div class="car-nav"><button type="button" data-dir="-1">‹</button><span></span><button type="button" data-dir="1">›</button></div>
         </div>
       </article>
 
@@ -828,10 +853,23 @@ footer span { color: var(--cyan); }
             <a class="link" href="https://github.com/RaulGuiraoD/Rulemaki" target="_blank" rel="noopener">⬡ GitHub ↗</a>
           </div>
         </div>
-        <div class="shots phones">
-          <a class="shot" href="assets/rulemaki-mesa.webp" target="_blank" rel="noopener"><img src="assets/rulemaki-mesa.webp" width="540" height="1136" loading="lazy" alt="Mesa de Rulemaki con cada persona convertida en un sushi" data-i18n-alt="alt.ru1"></a>
-          <a class="shot" href="assets/rulemaki-pixel.webp" target="_blank" rel="noopener"><img src="assets/rulemaki-pixel.webp" width="540" height="1136" loading="lazy" alt="La misma mesa en estilo pixel" data-i18n-alt="alt.ru2"></a>
-          <a class="shot" href="assets/rulemaki-anime.webp" target="_blank" rel="noopener"><img src="assets/rulemaki-anime.webp" width="540" height="1136" loading="lazy" alt="La misma mesa en estilo anime" data-i18n-alt="alt.ru3"></a>
+        <div class="carousel">
+          <div class="shots phones" tabindex="0">
+            <a class="shot" href="assets/rulemaki-mesa.webp" target="_blank" rel="noopener"><img src="assets/rulemaki-mesa.webp" width="540" height="1136" loading="lazy" alt="Rulemaki: La mesa" data-i18n-alt="shot.ru.mesa.alt"><span data-i18n="shot.ru.mesa">La mesa</span></a>
+            <a class="shot" href="assets/rulemaki-pixel.webp" target="_blank" rel="noopener"><img src="assets/rulemaki-pixel.webp" width="540" height="1136" loading="lazy" alt="Rulemaki: Estilo pixel" data-i18n-alt="shot.ru.pixel.alt"><span data-i18n="shot.ru.pixel">Estilo pixel</span></a>
+            <a class="shot" href="assets/rulemaki-anime.webp" target="_blank" rel="noopener"><img src="assets/rulemaki-anime.webp" width="540" height="1136" loading="lazy" alt="Rulemaki: Estilo anime" data-i18n-alt="shot.ru.anime.alt"><span data-i18n="shot.ru.anime">Estilo anime</span></a>
+            <a class="shot" href="assets/rulemaki-inicio.webp" target="_blank" rel="noopener"><img src="assets/rulemaki-inicio.webp" width="540" height="1136" loading="lazy" alt="Rulemaki: Inicio" data-i18n-alt="shot.ru.inicio.alt"><span data-i18n="shot.ru.inicio">Inicio</span></a>
+            <a class="shot" href="assets/rulemaki-sala.webp" target="_blank" rel="noopener"><img src="assets/rulemaki-sala.webp" width="540" height="1136" loading="lazy" alt="Rulemaki: Sala de espera" data-i18n-alt="shot.ru.sala.alt"><span data-i18n="shot.ru.sala">Sala de espera</span></a>
+            <a class="shot" href="assets/rulemaki-sin-movil.webp" target="_blank" rel="noopener"><img src="assets/rulemaki-sin-movil.webp" width="540" height="1136" loading="lazy" alt="Rulemaki: Sin móvil" data-i18n-alt="shot.ru.sin-movil.alt"><span data-i18n="shot.ru.sin-movil">Sin móvil</span></a>
+            <a class="shot" href="assets/rulemaki-opciones.webp" target="_blank" rel="noopener"><img src="assets/rulemaki-opciones.webp" width="540" height="1136" loading="lazy" alt="Rulemaki: Anfitrión" data-i18n-alt="shot.ru.opciones.alt"><span data-i18n="shot.ru.opciones">Anfitrión</span></a>
+            <a class="shot" href="assets/rulemaki-retos.webp" target="_blank" rel="noopener"><img src="assets/rulemaki-retos.webp" width="540" height="1136" loading="lazy" alt="Rulemaki: Retos secretos" data-i18n-alt="shot.ru.retos.alt"><span data-i18n="shot.ru.retos">Retos secretos</span></a>
+            <a class="shot" href="assets/rulemaki-retos-app.webp" target="_blank" rel="noopener"><img src="assets/rulemaki-retos-app.webp" width="540" height="1136" loading="lazy" alt="Rulemaki: Retos de la app" data-i18n-alt="shot.ru.retos-app.alt"><span data-i18n="shot.ru.retos-app">Retos de la app</span></a>
+            <a class="shot" href="assets/rulemaki-gestos.webp" target="_blank" rel="noopener"><img src="assets/rulemaki-gestos.webp" width="540" height="1136" loading="lazy" alt="Rulemaki: Gestos" data-i18n-alt="shot.ru.gestos.alt"><span data-i18n="shot.ru.gestos">Gestos</span></a>
+            <a class="shot" href="assets/rulemaki-gesto.webp" target="_blank" rel="noopener"><img src="assets/rulemaki-gesto.webp" width="540" height="1136" loading="lazy" alt="Rulemaki: Reacciones" data-i18n-alt="shot.ru.gesto.alt"><span data-i18n="shot.ru.gesto">Reacciones</span></a>
+            <a class="shot" href="assets/rulemaki-podio.webp" target="_blank" rel="noopener"><img src="assets/rulemaki-podio.webp" width="540" height="1136" loading="lazy" alt="Rulemaki: Podio" data-i18n-alt="shot.ru.podio.alt"><span data-i18n="shot.ru.podio">Podio</span></a>
+            <a class="shot" href="assets/rulemaki-ruleta.webp" target="_blank" rel="noopener"><img src="assets/rulemaki-ruleta.webp" width="540" height="1136" loading="lazy" alt="Rulemaki: Ruleta" data-i18n-alt="shot.ru.ruleta.alt"><span data-i18n="shot.ru.ruleta">Ruleta</span></a>
+          </div>
+          <div class="car-nav"><button type="button" data-dir="-1">‹</button><span></span><button type="button" data-dir="1">›</button></div>
         </div>
       </article>
 
@@ -980,6 +1018,7 @@ footer span { color: var(--cyan); }
 "market.kind":"Personal project · Android and iPhone",
 "market.desc":"A shopping list that sorts itself like the supermarket and is shared with the family: whatever one person adds or ticks off shows up on the other phones, using a code and no accounts. It puts each product in its aisle, also in pet, clothing or DIY stores, suggests what you usually buy and sums up spending by month and by store. It is free, with no sign-up or ads, and keeps working without signal.<br><br>It started as a Django website for my partner and ended up being used by my family. Today it is a Kotlin app from a single codebase: on Android you download the APK and on iPhone you install it from Safari.",
 "rule.kind": "Personal project · Android, iPhone and browser", "rule.desc": "An app to count how many pieces of sushi each person eats at dinner. Everyone follows it live on a virtual table and, at the end, whoever ate the least spins a wheel and gets a challenge. It seats 12 people, each one is a sushi and there are three art styles to choose from. Free, with no sign-up or ads.<br><br>My brother asked me for it. It is written in Kotlin from a single codebase and the tables sync through Firebase.", "rule.ch": "Counting cannot fail: each phone sends its total, not “add one”, so a dropped connection never loses or duplicates pieces. Server rules stop anyone from changing someone else's pieces or reading their challenges early, and the sushi drawings are made with code.", "alt.ru1": "Rulemaki table with each person shown as a sushi", "alt.ru2": "The same table in pixel style", "alt.ru3": "The same table in anime style",
+"shot.ml.inicio": "Home", "shot.ml.inicio.alt": "MarketList: Home", "shot.ml.lista": "Sorted by aisle", "shot.ml.lista.alt": "MarketList: Sorted by aisle", "shot.ml.estadisticas": "Statistics", "shot.ml.estadisticas.alt": "MarketList: Statistics", "shot.ml.sugerencias": "Suggestions", "shot.ml.sugerencias.alt": "MarketList: Suggestions", "shot.ml.familia": "Family", "shot.ml.familia.alt": "MarketList: Family", "shot.ml.unirse": "Join", "shot.ml.unirse.alt": "MarketList: Join", "shot.ml.frecuentes": "Frequent items", "shot.ml.frecuentes.alt": "MarketList: Frequent items", "shot.ml.orden": "Sorting", "shot.ml.orden.alt": "MarketList: Sorting", "shot.ml.zona": "Fix the aisle", "shot.ml.zona.alt": "MarketList: Fix the aisle", "shot.ml.tachar": "Ticking off", "shot.ml.tachar.alt": "MarketList: Ticking off", "shot.ml.pendientes": "Leftovers", "shot.ml.pendientes.alt": "MarketList: Leftovers", "shot.ml.tiendas": "Stores", "shot.ml.tiendas.alt": "MarketList: Stores", "shot.ml.tienda": "New store", "shot.ml.tienda.alt": "MarketList: New store", "shot.ml.historial": "History", "shot.ml.historial.alt": "MarketList: History", "shot.ml.gasto": "Spend by store", "shot.ml.gasto.alt": "MarketList: Spend by store", "shot.ml.productos": "Catalogue", "shot.ml.productos.alt": "MarketList: Catalogue", "shot.ru.mesa": "The table", "shot.ru.mesa.alt": "Rulemaki: The table", "shot.ru.pixel": "Pixel style", "shot.ru.pixel.alt": "Rulemaki: Pixel style", "shot.ru.anime": "Anime style", "shot.ru.anime.alt": "Rulemaki: Anime style", "shot.ru.inicio": "Home", "shot.ru.inicio.alt": "Rulemaki: Home", "shot.ru.sala": "Lobby", "shot.ru.sala.alt": "Rulemaki: Lobby", "shot.ru.sin-movil": "No phone", "shot.ru.sin-movil.alt": "Rulemaki: No phone", "shot.ru.opciones": "Host options", "shot.ru.opciones.alt": "Rulemaki: Host options", "shot.ru.retos": "Secret dares", "shot.ru.retos.alt": "Rulemaki: Secret dares", "shot.ru.retos-app": "Built-in dares", "shot.ru.retos-app.alt": "Rulemaki: Built-in dares", "shot.ru.gestos": "Gestures", "shot.ru.gestos.alt": "Rulemaki: Gestures", "shot.ru.gesto": "Reactions", "shot.ru.gesto.alt": "Rulemaki: Reactions", "shot.ru.podio": "Podium", "shot.ru.podio.alt": "Rulemaki: Podium", "shot.ru.ruleta": "Wheel", "shot.ru.ruleta.alt": "Rulemaki: Wheel",
 "market.install":"Get the app","market.open":"Open in browser",
 "vault.kind":"DAM final project · 2026–2027",
 "vault.badge":"Coming soon",
@@ -1012,7 +1051,6 @@ footer span { color: var(--cyan); }
 "contact.p":"Right now I'm in the second year of DAM and looking for a company for my work placement. If you have an opening, a project in mind, a question, or just feel like talking about development, write to me.",
 "contact.email":"Email","contact.copy":"Copy","contact.copied":"Copied","contact.cv":"Résumé","contact.cvdl":"Download PDF (Spanish)",
 "alt.stokka":"Stokka dashboard with total stock and inventory charts",
-"alt.ml1":"MarketList home screen with the open lists","alt.ml2":"Shopping list grouped by supermarket aisle","alt.ml3":"Monthly spending and budget in MarketList",
 "footer":"Designed and built by Raúl Guirao Díaz"
 };
   Object.assign(EN, {
@@ -1041,6 +1079,7 @@ footer span { color: var(--cyan); }
       el.alt = l === "en" ? EN[el.dataset.i18nAlt] : el.dataset.es;
     });
     labelTheme();
+    labelCarousels();
     document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === l)); });
     document.querySelectorAll(".more").forEach(syncMore);
     store("lang", l);
@@ -1178,6 +1217,36 @@ footer span { color: var(--cyan); }
       document.getElementById(btn.getAttribute("aria-controls")).classList.toggle("open", open);
       syncMore(btn);
     });
+  });
+
+  /* ── Carruseles de capturas: las flechas avanzan de tres en tres ───── */
+  function labelCarousels() {
+    document.querySelectorAll(".car-nav button").forEach(function (b) {
+      var next = b.dataset.dir === "1";
+      b.setAttribute("aria-label", lang === "en" ? (next ? "Next screenshots" : "Previous screenshots") : (next ? "Capturas siguientes" : "Capturas anteriores"));
+    });
+  }
+  labelCarousels();
+  document.querySelectorAll(".carousel").forEach(function (box) {
+    var track = box.querySelector(".shots"), count = box.querySelector(".car-nav span");
+    var buttons = box.querySelectorAll(".car-nav button"), total = track.children.length;
+    function step() { return track.children[1].offsetLeft - track.children[0].offsetLeft; }
+    function update() {
+      var end = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+      var first = end ? total - 2 : Math.round(track.scrollLeft / step()) + 1;
+      count.textContent = first + "–" + (first + 2) + " / " + total;
+      buttons[0].disabled = track.scrollLeft <= 2;
+      buttons[1].disabled = end;
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        track.scrollBy({ left: Number(b.dataset.dir) * step() * 3, behavior: calm ? "auto" : "smooth" });
+      });
+    });
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
   });
 
   /* ── 9. Copiar el correo ────────────────────────────────────────────── */
