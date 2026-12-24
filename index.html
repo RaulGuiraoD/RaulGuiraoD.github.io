@@ -790,9 +790,9 @@ footer span { color: var(--cyan); }
             <span class="status"><i></i><span data-i18n="live">En línea</span></span>
           </div>
           <h3>MarketList</h3>
-          <p class="desc" data-i18n="market.desc">Lista de la compra que se ordena como el supermercado. Coloca cada producto en su zona, recuerda lo que sueles comprar, guarda el historial y resume el gasto por mes y por tienda. Es gratuita, sin registro ni anuncios, y funciona sin conexión.<br><br>Empezó como una web en Django para mi pareja y la acabó usando mi familia. La versión 1.0 es una app en Kotlin con un solo código: en Android se descarga como APK y en iPhone se instala desde Safari.</p>
+          <p class="desc" data-i18n="market.desc">Lista de la compra que se ordena como el supermercado y se comparte con la familia: lo que anota o tacha uno aparece en los demás móviles, con un código y sin cuentas. Coloca cada producto en su zona, también en tiendas de mascotas, ropa o bricolaje, sugiere lo que sueles comprar y resume el gasto por mes y por tienda. Es gratuita, sin registro ni anuncios, y sigue funcionando sin cobertura.<br><br>Empezó como una web en Django para mi pareja y la acabó usando mi familia. Hoy es una app en Kotlin con un solo código: en Android se descarga como APK y en iPhone se instala desde Safari.</p>
           <ul class="tags" aria-label="Stack">
-            <li>Kotlin</li><li>Compose Multiplatform</li><li>Kotlin/Wasm</li><li>Android</li><li>PWA</li><li>GitHub Actions</li>
+            <li>Kotlin</li><li>Compose Multiplatform</li><li>Kotlin/Wasm</li><li>Android</li><li>Firebase</li><li>PWA</li><li>GitHub Actions</li>
           </ul>
           <div class="links">
             <a class="link" href="https://raulguiraod.github.io/MarketList/instalar.html" target="_blank" rel="noopener"><span data-i18n="market.install">Descargar la app</span> ↗</a>
@@ -807,9 +807,37 @@ footer span { color: var(--cyan); }
         </div>
       </article>
 
-      <!-- PSA VAULTED -->
-      <article class="card project featured vault reveal" data-spot style="--d:.2s">
+      <!-- RULEMAKI -->
+      <article class="card project featured reveal" data-spot style="--d:.2s">
         <span class="p-num" aria-hidden="true"><span class="solo-neon">0</span>3</span>
+        <div class="p-body">
+          <div class="p-top">
+            <p class="kind" data-i18n="rule.kind">Proyecto personal · Android, iPhone y navegador</p>
+            <span class="status"><i></i><span data-i18n="live">En línea</span></span>
+          </div>
+          <h3>Rulemaki</h3>
+          <p class="desc" data-i18n="rule.desc">App para contar las piezas de sushi que se come cada uno en una cena. Todos lo ven en directo en una mesa virtual y, al acabar, quien menos ha comido gira una ruleta y se lleva un reto. Caben 12 personas, cada una es un sushi y se puede elegir entre tres estilos de dibujo. Gratis, sin registro ni anuncios.<br><br>Me la pidió mi hermano. Está hecha en Kotlin con un solo código y las mesas se sincronizan con Firebase.</p>
+          <button class="more" type="button" aria-expanded="false" aria-controls="fold-rule"><span>Ver el reto técnico</span><i></i></button>
+          <div class="fold" id="fold-rule"><div><p data-i18n="rule.ch">Contar no puede fallar: cada móvil envía su total, no «suma una», así que un corte de conexión no pierde ni duplica piezas. Las reglas del servidor impiden tocar las piezas de otro o leer sus retos antes de tiempo, y los dibujos de los sushis están hechos con código.</p></div></div>
+          <ul class="tags" aria-label="Stack">
+            <li>Kotlin</li><li>Compose Multiplatform</li><li>Kotlin/Wasm</li><li>Firebase</li><li>PWA</li><li>GitHub Actions</li>
+          </ul>
+          <div class="links">
+            <a class="link" href="https://raulguiraod.github.io/Rulemaki/instalar.html" target="_blank" rel="noopener"><span data-i18n="market.install">Descargar la app</span> ↗</a>
+            <a class="link" href="https://raulguiraod.github.io/Rulemaki/" target="_blank" rel="noopener"><span data-i18n="market.open">Abrir en el navegador</span> ↗</a>
+            <a class="link" href="https://github.com/RaulGuiraoD/Rulemaki" target="_blank" rel="noopener">⬡ GitHub ↗</a>
+          </div>
+        </div>
+        <div class="shots phones">
+          <a class="shot" href="assets/rulemaki-mesa.webp" target="_blank" rel="noopener"><img src="assets/rulemaki-mesa.webp" width="540" height="1136" loading="lazy" alt="Mesa de Rulemaki con cada persona convertida en un sushi" data-i18n-alt="alt.ru1"></a>
+          <a class="shot" href="assets/rulemaki-pixel.webp" target="_blank" rel="noopener"><img src="assets/rulemaki-pixel.webp" width="540" height="1136" loading="lazy" alt="La misma mesa en estilo pixel" data-i18n-alt="alt.ru2"></a>
+          <a class="shot" href="assets/rulemaki-anime.webp" target="_blank" rel="noopener"><img src="assets/rulemaki-anime.webp" width="540" height="1136" loading="lazy" alt="La misma mesa en estilo anime" data-i18n-alt="alt.ru3"></a>
+        </div>
+      </article>
+
+      <!-- PSA VAULTED -->
+      <article class="card project featured vault reveal" data-spot style="--d:.3s">
+        <span class="p-num" aria-hidden="true"><span class="solo-neon">0</span>4</span>
         <div class="p-body">
           <div class="p-top">
             <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3"/></svg>
@@ -950,7 +978,8 @@ footer span { color: var(--cyan); }
 "stokka.ch":"What took the most work was the inventory and its history, so every movement is recorded accurately; the role system, which I now find much clearer; and the separation between companies, so each one runs as an independent application.",
 "stokka.demo":"Live demo",
 "market.kind":"Personal project · Android and iPhone",
-"market.desc":"A shopping list that sorts itself like the supermarket. It puts each product in its aisle, remembers what you usually buy, keeps your history and sums up spending by month and by store. It's free, with no sign-up or ads, and it works offline.<br><br>It started as a Django web app for my partner, and my family ended up using it too. Version 1.0 is a Kotlin app with a single codebase: on Android you download the APK, and on iPhone you install it from Safari.",
+"market.desc":"A shopping list that sorts itself like the supermarket and is shared with the family: whatever one person adds or ticks off shows up on the other phones, using a code and no accounts. It puts each product in its aisle, also in pet, clothing or DIY stores, suggests what you usually buy and sums up spending by month and by store. It is free, with no sign-up or ads, and keeps working without signal.<br><br>It started as a Django website for my partner and ended up being used by my family. Today it is a Kotlin app from a single codebase: on Android you download the APK and on iPhone you install it from Safari.",
+"rule.kind": "Personal project · Android, iPhone and browser", "rule.desc": "An app to count how many pieces of sushi each person eats at dinner. Everyone follows it live on a virtual table and, at the end, whoever ate the least spins a wheel and gets a challenge. It seats 12 people, each one is a sushi and there are three art styles to choose from. Free, with no sign-up or ads.<br><br>My brother asked me for it. It is written in Kotlin from a single codebase and the tables sync through Firebase.", "rule.ch": "Counting cannot fail: each phone sends its total, not “add one”, so a dropped connection never loses or duplicates pieces. Server rules stop anyone from changing someone else's pieces or reading their challenges early, and the sushi drawings are made with code.", "alt.ru1": "Rulemaki table with each person shown as a sushi", "alt.ru2": "The same table in pixel style", "alt.ru3": "The same table in anime style",
 "market.install":"Get the app","market.open":"Open in browser",
 "vault.kind":"DAM final project · 2026–2027",
 "vault.badge":"Coming soon",
