@@ -315,6 +315,7 @@ section { max-width: 1100px; margin: 0 auto; padding: 5.5rem 0 3rem; }
 .legend i { width: 10px; height: 10px; display: inline-block; border: 1px solid var(--border2); }
 .legend .k-proj i { background: var(--cyan); border-color: var(--cyan); box-shadow: 0 0 8px rgba(var(--c-cyan), 0.6); }
 .legend .k-now i { border-color: var(--magenta); background: rgba(var(--c-magenta), 0.25); }
+.legend .k-both i { border-color: var(--yellow); background: var(--yellow); }
 .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.4rem; }
 .card { position: relative; background: var(--dark2); border: 1px solid var(--border); overflow: hidden; transition: transform 0.35s var(--ease), border-color 0.3s, background 0.3s; }
 .card::before { /* spotlight que sigue al cursor */
@@ -329,6 +330,7 @@ section { max-width: 1100px; margin: 0 auto; padding: 5.5rem 0 3rem; }
 .badge { font-family: var(--mono); font-size: 0.75rem; padding: 0.35rem 0.7rem; letter-spacing: 0.05em; border: 1px solid var(--border); color: var(--text2); background: var(--glass); transition: transform 0.2s var(--ease), color 0.2s, border-color 0.2s; }
 .badge:hover { transform: translateY(-2px); color: var(--cyan); border-color: var(--cyan); }
 .badge.proj { color: var(--cyan); border-color: rgba(var(--c-cyan), 0.45); background: rgba(var(--c-cyan), 0.08); }
+.badge.both { color: var(--yellow); border-color: rgba(var(--c-yellow), 0.55); background: rgba(var(--c-yellow), 0.09); }
 .badge.now { color: var(--magenta-soft); border-color: rgba(var(--c-magenta), 0.5); background: rgba(var(--c-magenta), 0.07); }
 
 /* ── 8. Proyectos ──────────────────────────────────────────────────────── */
@@ -362,10 +364,12 @@ section { max-width: 1100px; margin: 0 auto; padding: 5.5rem 0 3rem; }
 .p-body { display: flex; flex-direction: column; gap: 0.9rem; min-width: 0; }
 .shots { display: grid; gap: 0.8rem; position: relative; }
 .carousel { min-width: 0; }
-.shots.phones { grid-auto-flow: column; grid-auto-columns: calc((100% - 1.6rem) / 3); align-items: start; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 6px 14px; scroll-padding-inline: 6px; scrollbar-width: none; }
-.shots.phones::-webkit-scrollbar { display: none; }
-.phones .shot { scroll-snap-align: start; text-decoration: none; }
-.phones .shot span { display: block; padding: 0.4rem 0.2rem; text-align: center; font-size: 0.7rem; line-height: 1.25; color: var(--text); min-height: 2.5em; }
+.shots.wide { grid-auto-columns: calc(100% - 12px); }
+.shots.phones { grid-auto-columns: calc((100% - 1.6rem) / 3); }
+.shots.phones, .shots.wide { grid-auto-flow: column; align-items: start; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 6px 14px; scroll-padding-inline: 6px; scrollbar-width: none; }
+.shots.phones::-webkit-scrollbar, .shots.wide::-webkit-scrollbar { display: none; }
+.phones .shot, .wide .shot { scroll-snap-align: start; text-decoration: none; }
+.phones .shot span, .wide .shot span { display: block; padding: 0.4rem 0.2rem; text-align: center; font-size: 0.7rem; line-height: 1.25; color: var(--text); min-height: 2.5em; }
 .car-nav { display: flex; justify-content: center; align-items: center; gap: 1rem; font-size: 0.8rem; color: var(--text); }
 .car-nav button { width: 40px; height: 40px; background: none; border: 1px solid var(--border2); border-radius: 50%; color: inherit; font-size: 1.3rem; line-height: 1; cursor: pointer; }
 .car-nav button:hover:not(:disabled) { border-color: var(--cyan); }
@@ -554,6 +558,8 @@ footer span { color: var(--cyan); }
 [data-theme="rustico"] .shots.phones .shot:nth-child(3n+2) { transform:rotate(.9deg) translateY(7px) }
 [data-theme="rustico"] .shots.phones .shot:nth-child(3n) { transform:rotate(-.6deg) }
 [data-theme="rustico"] .shot:hover, [data-theme="rustico"] .shots.phones .shot:hover { transform:rotate(0) scale(1.02);border-color:#fffdf6 }
+[data-theme="rustico"] .badge.both { color:#245a78;border-color:rgba(36,90,120,.5);background:rgba(36,90,120,.1) }
+[data-theme="rustico"] .legend .k-both i { background:#245a78;border-color:#245a78 }
 [data-theme="rustico"] .vault { background:#eef0de;box-shadow:none;border:2px dashed rgba(125,82,8,.5) }
 [data-theme="rustico"] .vault:hover { background:#eef0de;box-shadow:none }
 [data-theme="rustico"] .checks { font-size:.95rem }
@@ -725,6 +731,7 @@ footer span { color: var(--cyan); }
     <p class="lead reveal" data-i18n="stack.lead">El color indica cuánto he usado cada una.</p>
     <div class="legend reveal" aria-label="Leyenda">
       <span class="k-proj"><i></i><span data-i18n="lg.proj">Usada en proyectos</span></span>
+      <span class="k-both"><i></i><span data-i18n="lg.both">Estudiando y en proyectos</span></span>
       <span class="k-class"><i></i><span data-i18n="lg.class">Vista en clase</span></span>
       <span class="k-now"><i></i><span data-i18n="lg.now">Estudiando ahora</span></span>
     </div>
@@ -732,7 +739,7 @@ footer span { color: var(--cyan); }
       <div class="card skill reveal" data-spot>
         <h3 data-i18n="g.backend">Backend</h3>
         <ul class="badges">
-          <li class="badge proj">Python</li><li class="badge proj">Django</li><li class="badge">PHP</li><li class="badge">Laravel</li><li class="badge">Java</li><li class="badge proj">Kotlin</li>
+          <li class="badge proj">Python</li><li class="badge proj">Django</li><li class="badge both">Kotlin</li><li class="badge">PHP</li><li class="badge">Laravel</li><li class="badge">Java</li>
         </ul>
       </div>
       <div class="card skill reveal" data-spot style="--d:.08s">
@@ -744,13 +751,13 @@ footer span { color: var(--cyan); }
       <div class="card skill reveal" data-spot style="--d:.16s">
         <h3 data-i18n="g.data">Bases de datos</h3>
         <ul class="badges">
-          <li class="badge proj">MySQL</li><li class="badge proj">PostgreSQL</li><li class="badge proj">Django ORM</li><li class="badge">SQLite</li>
+          <li class="badge proj">MySQL</li><li class="badge proj">PostgreSQL</li><li class="badge proj">Django ORM</li><li class="badge proj">SQLite</li>
         </ul>
       </div>
       <div class="card skill reveal" data-spot style="--d:.24s">
         <h3 data-i18n="g.tools">Herramientas y nube</h3>
         <ul class="badges">
-          <li class="badge proj">Git</li><li class="badge proj">GitHub</li><li class="badge proj">GitLab</li><li class="badge proj">VS Code</li><li class="badge now">AWS</li><li class="badge now">Odoo</li>
+          <li class="badge proj">Git</li><li class="badge proj">GitHub</li><li class="badge proj">GitLab</li><li class="badge proj">VS Code</li><li class="badge now">AWS</li><li class="badge now">Docker</li><li class="badge now">Kubernetes</li><li class="badge now">Odoo</li>
         </ul>
       </div>
     </div>
@@ -785,8 +792,29 @@ footer span { color: var(--cyan); }
             <a class="link" href="https://github.com/RaulGuiraoD/STOKKA" target="_blank" rel="noopener">⬡ GitHub ↗</a>
           </div>
         </div>
-        <div class="shots">
-          <a class="shot" href="assets/stokka.webp" target="_blank" rel="noopener"><img src="assets/stokka.webp" width="1400" height="733" loading="lazy" alt="Panel principal de Stokka con el stock total y los gráficos del inventario" data-i18n-alt="alt.stokka"></a>
+        <div class="carousel">
+          <div class="shots wide" tabindex="0">
+            <a class="shot" href="assets/stokka-inicio.webp" target="_blank" rel="noopener"><img src="assets/stokka-inicio.webp" width="1400" height="733" loading="lazy" alt="Stokka: Panel principal" data-i18n-alt="shot.st.inicio.alt"><span data-i18n="shot.st.inicio">Panel principal</span></a>
+            <a class="shot" href="assets/stokka-inventario.webp" target="_blank" rel="noopener"><img src="assets/stokka-inventario.webp" width="1400" height="733" loading="lazy" alt="Stokka: Inventario" data-i18n-alt="shot.st.inventario.alt"><span data-i18n="shot.st.inventario">Inventario</span></a>
+            <a class="shot" href="assets/stokka-filtros.webp" target="_blank" rel="noopener"><img src="assets/stokka-filtros.webp" width="1400" height="733" loading="lazy" alt="Stokka: Filtros" data-i18n-alt="shot.st.filtros.alt"><span data-i18n="shot.st.filtros">Filtros</span></a>
+            <a class="shot" href="assets/stokka-nuevo.webp" target="_blank" rel="noopener"><img src="assets/stokka-nuevo.webp" width="1400" height="733" loading="lazy" alt="Stokka: Nuevo producto" data-i18n-alt="shot.st.nuevo.alt"><span data-i18n="shot.st.nuevo">Nuevo producto</span></a>
+            <a class="shot" href="assets/stokka-importar.webp" target="_blank" rel="noopener"><img src="assets/stokka-importar.webp" width="1400" height="733" loading="lazy" alt="Stokka: Importar CSV" data-i18n-alt="shot.st.importar.alt"><span data-i18n="shot.st.importar">Importar CSV</span></a>
+            <a class="shot" href="assets/stokka-historial.webp" target="_blank" rel="noopener"><img src="assets/stokka-historial.webp" width="1400" height="733" loading="lazy" alt="Stokka: Historial" data-i18n-alt="shot.st.historial.alt"><span data-i18n="shot.st.historial">Historial</span></a>
+            <a class="shot" href="assets/stokka-historial-filtrado.webp" target="_blank" rel="noopener"><img src="assets/stokka-historial-filtrado.webp" width="1400" height="733" loading="lazy" alt="Stokka: Historial filtrado" data-i18n-alt="shot.st.historial-filtrado.alt"><span data-i18n="shot.st.historial-filtrado">Historial filtrado</span></a>
+            <a class="shot" href="assets/stokka-inicio2.webp" target="_blank" rel="noopener"><img src="assets/stokka-inicio2.webp" width="1400" height="733" loading="lazy" alt="Stokka: Rendimiento del equipo" data-i18n-alt="shot.st.inicio2.alt"><span data-i18n="shot.st.inicio2">Rendimiento del equipo</span></a>
+            <a class="shot" href="assets/stokka-copia.webp" target="_blank" rel="noopener"><img src="assets/stokka-copia.webp" width="1400" height="733" loading="lazy" alt="Stokka: Copia de seguridad" data-i18n-alt="shot.st.copia.alt"><span data-i18n="shot.st.copia">Copia de seguridad</span></a>
+            <a class="shot" href="assets/stokka-usuarios.webp" target="_blank" rel="noopener"><img src="assets/stokka-usuarios.webp" width="1400" height="733" loading="lazy" alt="Stokka: Plantilla y roles" data-i18n-alt="shot.st.usuarios.alt"><span data-i18n="shot.st.usuarios">Plantilla y roles</span></a>
+            <a class="shot" href="assets/stokka-nuevo-usuario.webp" target="_blank" rel="noopener"><img src="assets/stokka-nuevo-usuario.webp" width="1400" height="733" loading="lazy" alt="Stokka: Nuevo usuario" data-i18n-alt="shot.st.nuevo-usuario.alt"><span data-i18n="shot.st.nuevo-usuario">Nuevo usuario</span></a>
+            <a class="shot" href="assets/stokka-empresa.webp" target="_blank" rel="noopener"><img src="assets/stokka-empresa.webp" width="1400" height="733" loading="lazy" alt="Stokka: Mi empresa" data-i18n-alt="shot.st.empresa.alt"><span data-i18n="shot.st.empresa">Mi empresa</span></a>
+            <a class="shot" href="assets/stokka-temas.webp" target="_blank" rel="noopener"><img src="assets/stokka-temas.webp" width="1400" height="733" loading="lazy" alt="Stokka: Colores por empresa" data-i18n-alt="shot.st.temas.alt"><span data-i18n="shot.st.temas">Colores por empresa</span></a>
+            <a class="shot" href="assets/stokka-perfil.webp" target="_blank" rel="noopener"><img src="assets/stokka-perfil.webp" width="1400" height="733" loading="lazy" alt="Stokka: Perfil" data-i18n-alt="shot.st.perfil.alt"><span data-i18n="shot.st.perfil">Perfil</span></a>
+            <a class="shot" href="assets/stokka-accesibilidad.webp" target="_blank" rel="noopener"><img src="assets/stokka-accesibilidad.webp" width="1400" height="733" loading="lazy" alt="Stokka: Filtros para daltonismo" data-i18n-alt="shot.st.accesibilidad.alt"><span data-i18n="shot.st.accesibilidad">Filtros para daltonismo</span></a>
+            <a class="shot" href="assets/stokka-login.webp" target="_blank" rel="noopener"><img src="assets/stokka-login.webp" width="1400" height="733" loading="lazy" alt="Stokka: Inicio de sesión" data-i18n-alt="shot.st.login.alt"><span data-i18n="shot.st.login">Inicio de sesión</span></a>
+            <a class="shot" href="assets/stokka-seleccionar.webp" target="_blank" rel="noopener"><img src="assets/stokka-seleccionar.webp" width="1400" height="733" loading="lazy" alt="Stokka: Elegir empresa" data-i18n-alt="shot.st.seleccionar.alt"><span data-i18n="shot.st.seleccionar">Elegir empresa</span></a>
+            <a class="shot" href="assets/stokka-registro.webp" target="_blank" rel="noopener"><img src="assets/stokka-registro.webp" width="1400" height="733" loading="lazy" alt="Stokka: Registro" data-i18n-alt="shot.st.registro.alt"><span data-i18n="shot.st.registro">Registro</span></a>
+            <a class="shot" href="assets/stokka-registro-usuario.webp" target="_blank" rel="noopener"><img src="assets/stokka-registro-usuario.webp" width="1400" height="733" loading="lazy" alt="Stokka: Crear cuenta" data-i18n-alt="shot.st.registro-usuario.alt"><span data-i18n="shot.st.registro-usuario">Crear cuenta</span></a>
+          </div>
+          <div class="car-nav"><button type="button" data-dir="-1">‹</button><span></span><button type="button" data-dir="1">›</button></div>
         </div>
       </article>
 
@@ -873,9 +901,30 @@ footer span { color: var(--cyan); }
         </div>
       </article>
 
-      <!-- PSA VAULTED -->
+      <!-- DESTROPOKER -->
       <article class="card project featured vault reveal" data-spot style="--d:.3s">
         <span class="p-num" aria-hidden="true"><span class="solo-neon">0</span>4</span>
+        <div class="p-body">
+          <div class="p-top">
+            <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3C9 7 4.5 9.2 4.5 13.2a3.6 3.6 0 0 0 6.3 2.4L9.5 21h5l-1.3-5.4a3.6 3.6 0 0 0 6.3-2.4C19.500 9.2 15 7 12 3Z"/></svg>
+            <span class="status soon"><i></i><span data-i18n="vault.badge">Próximamente</span></span>
+          </div>
+          <p class="kind" data-i18n="poker.kind">Trabajo de PSP · 2º de DAM</p>
+          <h3>DestroPoker</h3>
+          <p class="desc" data-i18n="poker.desc">Un póker a nuestro estilo, desarrollado junto a dos compañeros para la asignatura de Programación de Servicios y Procesos.</p>
+        </div>
+        <div class="p-body">
+          <ul class="checks">
+            <li data-i18n="poker.f1">Póker con nuestro propio estilo</li>
+            <li data-i18n="poker.f2">Desarrollado en equipo de tres</li>
+          </ul>
+          <p class="note" data-i18n="poker.note">Lo publicaremos dentro de poco.</p>
+        </div>
+      </article>
+
+      <!-- PSA VAULTED -->
+      <article class="card project featured vault reveal" data-spot style="--d:.36s">
+        <span class="p-num" aria-hidden="true"><span class="solo-neon">0</span>5</span>
         <div class="p-body">
           <div class="p-top">
             <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3"/></svg>
@@ -1004,7 +1053,7 @@ footer span { color: var(--cyan); }
 "about.p4":"My path here hasn't been a straight one. Before programming I worked as a logistics operator, picking orders with PDA terminals, and as a receptionist at a sports club, handling bookings and serving the public. They are very different trades from development, but they taught me to work in an orderly way and to deal with people.",
 "stack.title":"Technologies",
 "stack.lead":"Color shows how much I've used each one.",
-"lg.proj":"Used in projects","lg.class":"Seen in class","lg.now":"Studying now",
+"lg.proj":"Used in projects","lg.both":"Studying and used in projects","lg.class":"Seen in class","lg.now":"Studying now",
 "g.backend":"Backend","g.frontend":"Frontend","g.data":"Databases","g.tools":"Tools & cloud",
 "proj.title":"Projects",
 "proj.lead":"Things I've built, and one that's on its way.",
@@ -1020,6 +1069,11 @@ footer span { color: var(--cyan); }
 "rule.kind": "Personal project · Android, iPhone and browser", "rule.desc": "An app to count how many pieces of sushi each person eats at dinner. Everyone follows it live on a virtual table and, at the end, whoever ate the least spins a wheel and gets a challenge. It seats 12 people, each one is a sushi and there are three art styles to choose from. Free, with no sign-up or ads.<br><br>My brother asked me for it. It is written in Kotlin from a single codebase and the tables sync through Firebase.", "rule.ch": "Counting cannot fail: each phone sends its total, not “add one”, so a dropped connection never loses or duplicates pieces. Server rules stop anyone from changing someone else's pieces or reading their challenges early, and the sushi drawings are made with code.", "alt.ru1": "Rulemaki table with each person shown as a sushi", "alt.ru2": "The same table in pixel style", "alt.ru3": "The same table in anime style",
 "shot.ml.inicio": "Home", "shot.ml.inicio.alt": "MarketList: Home", "shot.ml.lista": "Sorted by aisle", "shot.ml.lista.alt": "MarketList: Sorted by aisle", "shot.ml.estadisticas": "Statistics", "shot.ml.estadisticas.alt": "MarketList: Statistics", "shot.ml.sugerencias": "Suggestions", "shot.ml.sugerencias.alt": "MarketList: Suggestions", "shot.ml.familia": "Family", "shot.ml.familia.alt": "MarketList: Family", "shot.ml.unirse": "Join", "shot.ml.unirse.alt": "MarketList: Join", "shot.ml.frecuentes": "Frequent items", "shot.ml.frecuentes.alt": "MarketList: Frequent items", "shot.ml.orden": "Sorting", "shot.ml.orden.alt": "MarketList: Sorting", "shot.ml.zona": "Fix the aisle", "shot.ml.zona.alt": "MarketList: Fix the aisle", "shot.ml.tachar": "Ticking off", "shot.ml.tachar.alt": "MarketList: Ticking off", "shot.ml.pendientes": "Leftovers", "shot.ml.pendientes.alt": "MarketList: Leftovers", "shot.ml.tiendas": "Stores", "shot.ml.tiendas.alt": "MarketList: Stores", "shot.ml.tienda": "New store", "shot.ml.tienda.alt": "MarketList: New store", "shot.ml.historial": "History", "shot.ml.historial.alt": "MarketList: History", "shot.ml.gasto": "Spend by store", "shot.ml.gasto.alt": "MarketList: Spend by store", "shot.ml.productos": "Catalogue", "shot.ml.productos.alt": "MarketList: Catalogue", "shot.ru.mesa": "The table", "shot.ru.mesa.alt": "Rulemaki: The table", "shot.ru.pixel": "Pixel style", "shot.ru.pixel.alt": "Rulemaki: Pixel style", "shot.ru.anime": "Anime style", "shot.ru.anime.alt": "Rulemaki: Anime style", "shot.ru.inicio": "Home", "shot.ru.inicio.alt": "Rulemaki: Home", "shot.ru.sala": "Lobby", "shot.ru.sala.alt": "Rulemaki: Lobby", "shot.ru.sin-movil": "No phone", "shot.ru.sin-movil.alt": "Rulemaki: No phone", "shot.ru.opciones": "Host options", "shot.ru.opciones.alt": "Rulemaki: Host options", "shot.ru.retos": "Secret dares", "shot.ru.retos.alt": "Rulemaki: Secret dares", "shot.ru.retos-app": "Built-in dares", "shot.ru.retos-app.alt": "Rulemaki: Built-in dares", "shot.ru.gestos": "Gestures", "shot.ru.gestos.alt": "Rulemaki: Gestures", "shot.ru.gesto": "Reactions", "shot.ru.gesto.alt": "Rulemaki: Reactions", "shot.ru.podio": "Podium", "shot.ru.podio.alt": "Rulemaki: Podium", "shot.ru.ruleta": "Wheel", "shot.ru.ruleta.alt": "Rulemaki: Wheel",
 "market.install":"Get the app","market.open":"Open in browser",
+"shot.st.inicio": "Dashboard", "shot.st.inicio.alt": "Stokka: Dashboard", "shot.st.inventario": "Inventory", "shot.st.inventario.alt": "Stokka: Inventory", "shot.st.filtros": "Filters", "shot.st.filtros.alt": "Stokka: Filters", "shot.st.nuevo": "New product", "shot.st.nuevo.alt": "Stokka: New product", "shot.st.importar": "CSV import", "shot.st.importar.alt": "Stokka: CSV import", "shot.st.historial": "History", "shot.st.historial.alt": "Stokka: History", "shot.st.historial-filtrado": "Filtered history", "shot.st.historial-filtrado.alt": "Stokka: Filtered history", "shot.st.inicio2": "Team activity", "shot.st.inicio2.alt": "Stokka: Team activity", "shot.st.copia": "Backups", "shot.st.copia.alt": "Stokka: Backups", "shot.st.usuarios": "Staff and roles", "shot.st.usuarios.alt": "Stokka: Staff and roles", "shot.st.nuevo-usuario": "New user", "shot.st.nuevo-usuario.alt": "Stokka: New user", "shot.st.empresa": "My company", "shot.st.empresa.alt": "Stokka: My company", "shot.st.temas": "Company colors", "shot.st.temas.alt": "Stokka: Company colors", "shot.st.perfil": "Profile", "shot.st.perfil.alt": "Stokka: Profile", "shot.st.accesibilidad": "Color-blind filters", "shot.st.accesibilidad.alt": "Stokka: Color-blind filters", "shot.st.login": "Log in", "shot.st.login.alt": "Stokka: Log in", "shot.st.seleccionar": "Choose company", "shot.st.seleccionar.alt": "Stokka: Choose company", "shot.st.registro": "Sign up", "shot.st.registro.alt": "Stokka: Sign up", "shot.st.registro-usuario": "Create account", "shot.st.registro-usuario.alt": "Stokka: Create account",
+"poker.kind":"PSP coursework · 2nd year of DAM",
+"poker.desc":"Poker in our own style, built with two classmates for the Services and Processes Programming module.",
+"poker.f1":"Poker with our own style","poker.f2":"Built by a team of three",
+"poker.note":"We'll publish it soon.",
 "vault.kind":"DAM final project · 2026–2027",
 "vault.badge":"Coming soon",
 "vault.desc":"An app for collectors: a place to organize and showcase a collection, plus an open second-hand marketplace to buy and sell. Somewhere between Wakhoom, ManaBox and Wallapop, but for many kinds of collection: trading cards, TCG, manga, figures, books and comics.",
@@ -1231,17 +1285,19 @@ footer span { color: var(--cyan); }
     var track = box.querySelector(".shots"), count = box.querySelector(".car-nav span");
     var buttons = box.querySelectorAll(".car-nav button"), total = track.children.length;
     function step() { return track.children[1].offsetLeft - track.children[0].offsetLeft; }
+    function visible() { return Math.max(1, Math.round(track.clientWidth / step())); }
     function update() {
+      var per = visible();
       var end = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
-      var first = end ? total - 2 : Math.round(track.scrollLeft / step()) + 1;
-      count.textContent = first + "–" + (first + 2) + " / " + total;
+      var first = end ? total - per + 1 : Math.round(track.scrollLeft / step()) + 1;
+      count.textContent = (per > 1 ? first + "–" + (first + per - 1) : first) + " / " + total;
       buttons[0].disabled = track.scrollLeft <= 2;
       buttons[1].disabled = end;
     }
     buttons.forEach(function (b) {
       b.addEventListener("click", function () {
         var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        track.scrollBy({ left: Number(b.dataset.dir) * step() * 3, behavior: calm ? "auto" : "smooth" });
+        track.scrollBy({ left: Number(b.dataset.dir) * step() * visible(), behavior: calm ? "auto" : "smooth" });
       });
     });
     track.addEventListener("scroll", update, { passive: true });
