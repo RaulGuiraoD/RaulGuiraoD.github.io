@@ -607,6 +607,31 @@ footer span { color: var(--cyan); }
 /* Piezas que solo salen en un tipo de tema */
 :root:not([data-theme="rustico"]) .solo-rustico { display: none !important; }
 [data-theme="rustico"] .solo-neon { display: none !important; }
+
+.pcar { min-width: 0; margin-top: 2.4rem; }
+.pg-title { font-family: var(--heading); font-size: 1.25rem; color: var(--strong); display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 0.9rem; }
+.pg-title small { font-family: var(--mono); font-size: 0.75rem; color: var(--text2); }
+.pidx { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.pidx button { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.05em; padding: 0.4rem 0.8rem; background: none; border: 1px solid var(--border2); color: var(--text2); cursor: pointer; }
+.pidx button[aria-current="true"] { border-color: var(--cyan); color: var(--cyan); background: rgba(var(--c-cyan), 0.08); }
+.projects.ptrack { display: flex; gap: 1.5rem; align-items: flex-start; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; transition: height 0.3s var(--ease); }
+.ptrack::-webkit-scrollbar { display: none; }
+.ptrack > .project { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+.ptrack .shots { overscroll-behavior-x: contain; }
+.pnav { display: flex; align-items: stretch; gap: 0.6rem; margin-top: 1rem; }
+.pnav button { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.05em; min-height: 48px; cursor: pointer; border: 1px solid var(--cyan); background: rgba(var(--c-cyan), 0.1); color: var(--cyan); }
+.pnav .pgo { flex: 1; min-width: 0; display: flex; align-items: center; gap: 0.6rem; padding: 0 0.9rem; }
+.pnav .pgo[data-dir="1"] { justify-content: flex-end; }
+.pnav .pgo span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pnav .pgo b { font-size: 1.2rem; }
+.pnav .pgo:hover { background: rgba(var(--c-cyan), 0.2); }
+.pnav .pplay { width: 52px; flex: none; }
+.ptimer { margin-top: 0.7rem; }
+.pbar { height: 5px; background: rgba(var(--c-cyan), 0.15); overflow: hidden; }
+.pbar i { display: block; height: 100%; background: var(--cyan); transform-origin: left; transform: scaleX(0); }
+.ptimer p { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.4rem; font-family: var(--mono); font-size: 0.75rem; color: var(--text2); }
+.pcar.calm .pplay, .pcar.calm .pbar, .pcar.calm .pleft { display: none; }
+@media (prefers-reduced-motion: reduce) { .projects.ptrack { transition: none; } }
 </style>
 </head>
 <body>
@@ -770,9 +795,11 @@ footer span { color: var(--cyan); }
     <h2 class="title reveal" data-i18n="proj.title">Proyectos</h2>
     <p class="lead reveal" data-i18n="proj.lead">Lo que he construido y lo que viene en camino.</p>
 
-    <div class="projects">
-      <!-- STOKKA -->
-      <article class="card project featured reveal" data-spot>
+    <div class="pcar reveal">
+      <h3 class="pg-title"><span data-i18n="proj.done">Finalizados</span> <small>4</small></h3>
+      <div class="pidx"><button type="button" data-i="0">Stokka</button><button type="button" data-i="1">El Atlas del Maná</button><button type="button" data-i="2">MarketList</button><button type="button" data-i="3">Rulemaki</button></div>
+      <div class="projects ptrack" tabindex="0">
+      <article class="card project featured" data-spot>
         <span class="p-num" aria-hidden="true"><span class="solo-neon">0</span>1</span>
         <div class="p-body">
           <div class="p-top">
@@ -816,10 +843,7 @@ footer span { color: var(--cyan); }
           </div>
           <div class="car-nav"><button type="button" data-dir="-1">‹</button><span></span><button type="button" data-dir="1">›</button></div>
         </div>
-      </article>
-
-      <!-- EL ATLAS DEL MANÁ -->
-      <article class="card project featured reveal" data-spot style="--d:.1s">
+      </article><article class="card project featured" data-spot>
         <span class="p-num" aria-hidden="true"><span class="solo-neon">0</span>2</span>
         <div class="p-body">
           <div class="p-top">
@@ -858,9 +882,7 @@ footer span { color: var(--cyan); }
           </div>
           <div class="car-nav"><button type="button" data-dir="-1">‹</button><span></span><button type="button" data-dir="1">›</button></div>
         </div>
-      </article>
-      <!-- MARKETLIST -->
-      <article class="card project featured reveal" data-spot style="--d:.16s">
+      </article><article class="card project featured" data-spot>
         <span class="p-num" aria-hidden="true"><span class="solo-neon">0</span>3</span>
         <div class="p-body">
           <div class="p-top">
@@ -899,10 +921,7 @@ footer span { color: var(--cyan); }
           </div>
           <div class="car-nav"><button type="button" data-dir="-1">‹</button><span></span><button type="button" data-dir="1">›</button></div>
         </div>
-      </article>
-
-      <!-- RULEMAKI -->
-      <article class="card project featured reveal" data-spot style="--d:.26s">
+      </article><article class="card project featured" data-spot>
         <span class="p-num" aria-hidden="true"><span class="solo-neon">0</span>4</span>
         <div class="p-body">
           <div class="p-top">
@@ -941,9 +960,15 @@ footer span { color: var(--cyan); }
           <div class="car-nav"><button type="button" data-dir="-1">‹</button><span></span><button type="button" data-dir="1">›</button></div>
         </div>
       </article>
-
-      <!-- DESTROPOKER -->
-      <article class="card project featured vault reveal" data-spot style="--d:.36s">
+      </div>
+      <div class="pnav"><button type="button" class="pgo" data-dir="-1"><b aria-hidden="true">←</b><span></span></button><button type="button" class="pplay"></button><button type="button" class="pgo" data-dir="1"><span></span><b aria-hidden="true">→</b></button></div>
+      <div class="ptimer"><div class="pbar" aria-hidden="true"><i></i></div><p><span class="pcount"></span><span class="pleft"></span></p></div>
+    </div>
+    <div class="pcar reveal">
+      <h3 class="pg-title"><span data-i18n="proj.future">En camino</span> <small>2</small></h3>
+      <div class="pidx"><button type="button" data-i="0">DestroPoker</button><button type="button" data-i="1">PSA Vaulted</button></div>
+      <div class="projects ptrack" tabindex="0">
+      <article class="card project featured vault" data-spot>
         <span class="p-num" aria-hidden="true"><span class="solo-neon">0</span>5</span>
         <div class="p-body">
           <div class="p-top">
@@ -961,10 +986,7 @@ footer span { color: var(--cyan); }
           </ul>
           <p class="note" data-i18n="poker.note">Lo publicaremos dentro de poco.</p>
         </div>
-      </article>
-
-      <!-- PSA VAULTED -->
-      <article class="card project featured vault reveal" data-spot style="--d:.42s">
+      </article><article class="card project featured vault" data-spot>
         <span class="p-num" aria-hidden="true"><span class="solo-neon">0</span>6</span>
         <div class="p-body">
           <div class="p-top">
@@ -985,7 +1007,11 @@ footer span { color: var(--cyan); }
           <p class="note" data-i18n="vault.note">En desarrollo. Publicaré los detalles técnicos cuando haya algo que enseñar.</p>
         </div>
       </article>
+      </div>
+      <div class="pnav"><button type="button" class="pgo" data-dir="-1"><b aria-hidden="true">←</b><span></span></button><button type="button" class="pplay"></button><button type="button" class="pgo" data-dir="1"><span></span><b aria-hidden="true">→</b></button></div>
+      <div class="ptimer"><div class="pbar" aria-hidden="true"><i></i></div><p><span class="pcount"></span><span class="pleft"></span></p></div>
     </div>
+    
   </section>
 
   <!-- ── EXPERIENCIA ──────────────────────────────────────────────────── -->
@@ -1112,7 +1138,7 @@ footer span { color: var(--cyan); }
 "atlas.desc":"A commander finder for Magic: The Gathering. Pick colors, mana value and play style and get the cards that fit, in Spanish or English. It has a glossary, a quiz for those who don't know where to start, similar commanders, favorites and a random game mode for the table. Free, with no sign-up.<br><br>It comes from a hobby of mine: playing Commander with my friends.",
 "atlas.ch":"No card says “I'm a voltron commander”: the 31 play styles are my own classification, assigned to each commander. Cards are imported from Scryfall and update on their own twice a month, and the API is read-only, checking parameters against closed lists and limiting requests.",
 "atlas.open":"Open the website",
-"shot.at.selector":"Mana selector", "shot.at.selector.alt":"El Atlas del Maná: animated mana selector", "shot.at.partida":"Random game", "shot.at.partida.alt":"El Atlas del Maná: random game", "shot.at.favoritos":"Favourites", "shot.at.favoritos.alt":"El Atlas del Maná: favourites", "shot.at.maldito":"Cursed grimoire", "shot.at.maldito.alt":"El Atlas del Maná: Cursed grimoire", "shot.at.feerico":"Fey grimoire", "shot.at.feerico.alt":"El Atlas del Maná: Fey grimoire", "shot.at.estelar":"Stellar grimoire", "shot.at.estelar.alt":"El Atlas del Maná: Stellar grimoire", "shot.at.draconico":"Draconic grimoire", "shot.at.draconico.alt":"El Atlas del Maná: Draconic grimoire", "rule.kind": "Personal project · Android, iPhone and browser", "rule.desc": "An app to count how many pieces of sushi each person eats at dinner. Everyone follows it live on a virtual table and, at the end, whoever ate the least spins a wheel and gets a challenge. It seats 12 people, each one is a sushi and there are three art styles to choose from. Free, with no sign-up or ads.<br><br>My brother asked me for it. It is written in Kotlin from a single codebase and the tables sync through Firebase.", "rule.ch": "Counting cannot fail: each phone sends its total, not “add one”, so a dropped connection never loses or duplicates pieces. Server rules stop anyone from changing someone else's pieces or reading their challenges early, and the sushi drawings are made with code.", "alt.ru1": "Rulemaki table with each person shown as a sushi", "alt.ru2": "The same table in pixel style", "alt.ru3": "The same table in anime style",
+"shot.at.selector":"Mana selector", "shot.at.selector.alt":"El Atlas del Maná: animated mana selector", "shot.at.partida":"Random game", "shot.at.partida.alt":"El Atlas del Maná: random game", "shot.at.favoritos":"Favourites", "shot.at.favoritos.alt":"El Atlas del Maná: favourites", "shot.at.maldito":"Cursed grimoire", "shot.at.maldito.alt":"El Atlas del Maná: Cursed grimoire", "shot.at.feerico":"Fey grimoire", "shot.at.feerico.alt":"El Atlas del Maná: Fey grimoire", "shot.at.estelar":"Stellar grimoire", "shot.at.estelar.alt":"El Atlas del Maná: Stellar grimoire", "shot.at.draconico":"Draconic grimoire", "shot.at.draconico.alt":"El Atlas del Maná: Draconic grimoire", "proj.done":"Finished", "proj.future":"In the works", "rule.kind": "Personal project · Android, iPhone and browser", "rule.desc": "An app to count how many pieces of sushi each person eats at dinner. Everyone follows it live on a virtual table and, at the end, whoever ate the least spins a wheel and gets a challenge. It seats 12 people, each one is a sushi and there are three art styles to choose from. Free, with no sign-up or ads.<br><br>My brother asked me for it. It is written in Kotlin from a single codebase and the tables sync through Firebase.", "rule.ch": "Counting cannot fail: each phone sends its total, not “add one”, so a dropped connection never loses or duplicates pieces. Server rules stop anyone from changing someone else's pieces or reading their challenges early, and the sushi drawings are made with code.", "alt.ru1": "Rulemaki table with each person shown as a sushi", "alt.ru2": "The same table in pixel style", "alt.ru3": "The same table in anime style",
 "shot.ml.inicio": "Home", "shot.ml.inicio.alt": "MarketList: Home", "shot.ml.lista": "Sorted by aisle", "shot.ml.lista.alt": "MarketList: Sorted by aisle", "shot.ml.estadisticas": "Statistics", "shot.ml.estadisticas.alt": "MarketList: Statistics", "shot.ml.sugerencias": "Suggestions", "shot.ml.sugerencias.alt": "MarketList: Suggestions", "shot.ml.familia": "Family", "shot.ml.familia.alt": "MarketList: Family", "shot.ml.unirse": "Join", "shot.ml.unirse.alt": "MarketList: Join", "shot.ml.frecuentes": "Frequent items", "shot.ml.frecuentes.alt": "MarketList: Frequent items", "shot.ml.orden": "Sorting", "shot.ml.orden.alt": "MarketList: Sorting", "shot.ml.zona": "Fix the aisle", "shot.ml.zona.alt": "MarketList: Fix the aisle", "shot.ml.tachar": "Ticking off", "shot.ml.tachar.alt": "MarketList: Ticking off", "shot.ml.pendientes": "Leftovers", "shot.ml.pendientes.alt": "MarketList: Leftovers", "shot.ml.tiendas": "Stores", "shot.ml.tiendas.alt": "MarketList: Stores", "shot.ml.tienda": "New store", "shot.ml.tienda.alt": "MarketList: New store", "shot.ml.historial": "History", "shot.ml.historial.alt": "MarketList: History", "shot.ml.gasto": "Spend by store", "shot.ml.gasto.alt": "MarketList: Spend by store", "shot.ml.productos": "Catalogue", "shot.ml.productos.alt": "MarketList: Catalogue", "shot.ru.mesa": "The table", "shot.ru.mesa.alt": "Rulemaki: The table", "shot.ru.pixel": "Pixel style", "shot.ru.pixel.alt": "Rulemaki: Pixel style", "shot.ru.anime": "Anime style", "shot.ru.anime.alt": "Rulemaki: Anime style", "shot.ru.inicio": "Home", "shot.ru.inicio.alt": "Rulemaki: Home", "shot.ru.sala": "Lobby", "shot.ru.sala.alt": "Rulemaki: Lobby", "shot.ru.sin-movil": "No phone", "shot.ru.sin-movil.alt": "Rulemaki: No phone", "shot.ru.opciones": "Host options", "shot.ru.opciones.alt": "Rulemaki: Host options", "shot.ru.retos": "Secret dares", "shot.ru.retos.alt": "Rulemaki: Secret dares", "shot.ru.retos-app": "Built-in dares", "shot.ru.retos-app.alt": "Rulemaki: Built-in dares", "shot.ru.gestos": "Gestures", "shot.ru.gestos.alt": "Rulemaki: Gestures", "shot.ru.gesto": "Reactions", "shot.ru.gesto.alt": "Rulemaki: Reactions", "shot.ru.podio": "Podium", "shot.ru.podio.alt": "Rulemaki: Podium", "shot.ru.ruleta": "Wheel", "shot.ru.ruleta.alt": "Rulemaki: Wheel",
 "market.install":"Get the app","market.open":"Open in browser",
 "shot.st.inicio": "Dashboard", "shot.st.inicio.alt": "Stokka: Dashboard", "shot.st.inventario": "Inventory", "shot.st.inventario.alt": "Stokka: Inventory", "shot.st.filtros": "Filters", "shot.st.filtros.alt": "Stokka: Filters", "shot.st.nuevo": "New product", "shot.st.nuevo.alt": "Stokka: New product", "shot.st.importar": "CSV import", "shot.st.importar.alt": "Stokka: CSV import", "shot.st.historial": "History", "shot.st.historial.alt": "Stokka: History", "shot.st.historial-filtrado": "Filtered history", "shot.st.historial-filtrado.alt": "Stokka: Filtered history", "shot.st.inicio2": "Team activity", "shot.st.inicio2.alt": "Stokka: Team activity", "shot.st.copia": "Backups", "shot.st.copia.alt": "Stokka: Backups", "shot.st.usuarios": "Staff and roles", "shot.st.usuarios.alt": "Stokka: Staff and roles", "shot.st.nuevo-usuario": "New user", "shot.st.nuevo-usuario.alt": "Stokka: New user", "shot.st.empresa": "My company", "shot.st.empresa.alt": "Stokka: My company", "shot.st.temas": "Company colors", "shot.st.temas.alt": "Stokka: Company colors", "shot.st.perfil": "Profile", "shot.st.perfil.alt": "Stokka: Profile", "shot.st.accesibilidad": "Color-blind filters", "shot.st.accesibilidad.alt": "Stokka: Color-blind filters", "shot.st.login": "Log in", "shot.st.login.alt": "Stokka: Log in", "shot.st.seleccionar": "Choose company", "shot.st.seleccionar.alt": "Stokka: Choose company", "shot.st.registro": "Sign up", "shot.st.registro.alt": "Stokka: Sign up", "shot.st.registro-usuario": "Create account", "shot.st.registro-usuario.alt": "Stokka: Create account",
@@ -1369,5 +1395,72 @@ footer span { color: var(--cyan); }
 })();
 </script>
 
+<script>
+document.querySelectorAll(".pcar").forEach(function (box) {
+  var t = box.querySelector(".ptrack"), slides = t.children, idx = box.querySelectorAll(".pidx button");
+  var go2 = box.querySelectorAll(".pgo"), play = box.querySelector(".pplay"), bar = box.querySelector(".pbar i");
+  var count = box.querySelector(".pcount"), left_ = box.querySelector(".pleft");
+  var WAIT = 20000, cur = -1, done = 0, last = 0, seen = false, hover = false, keys = false, touch = false, stopped = false;
+  var mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function en() { return document.documentElement.lang === "en"; }
+  function left(i) { return slides[i].offsetLeft - slides[0].offsetLeft; }
+  function fit() { t.style.height = slides[cur].offsetHeight + "px"; }
+  function wrap(i) { return (i + slides.length) % slides.length; }
+  function paused() {
+    return stopped || !seen || hover || keys || touch || document.hidden || !!slides[cur].querySelector(".fold.open");
+  }
+  function draw() {
+    bar.style.transform = "scaleX(" + Math.min(1, done / WAIT) + ")";
+    var s = Math.ceil((WAIT - done) / 1000);
+    left_.textContent = paused() ? (en() ? "Paused" : "En pausa") : (en() ? "Next project in " + s + " s" : "Siguiente proyecto en " + s + " s");
+  }
+  function label() {
+    go2.forEach(function (b) {
+      var d = Number(b.dataset.dir), name = idx[wrap(cur + d)].textContent;
+      b.querySelector("span").textContent = name;
+      b.setAttribute("aria-label", (d > 0 ? (en() ? "Next project: " : "Proyecto siguiente: ") : (en() ? "Previous project: " : "Proyecto anterior: ")) + name);
+    });
+    play.textContent = stopped ? "▶" : "❚❚";
+    play.setAttribute("aria-label", stopped ? (en() ? "Resume automatic change" : "Reanudar el cambio automático") : (en() ? "Pause automatic change" : "Pausar el cambio automático"));
+    count.textContent = (cur + 1) + " / " + slides.length;
+    draw();
+  }
+  function update() {
+    var i = Math.max(0, Math.min(slides.length - 1, Math.round(t.scrollLeft / (slides[0].offsetWidth + parseFloat(getComputedStyle(t).columnGap)))));
+    if (i === cur) return;
+    cur = i; done = 0; fit();
+    idx.forEach(function (b, n) { b.setAttribute("aria-current", n === i); });
+    label();
+  }
+  function go(i) { done = 0; t.scrollTo({ left: left(i), behavior: mq.matches ? "auto" : "smooth" }); }
+  idx.forEach(function (b) { b.addEventListener("click", function () { go(Number(b.dataset.i)); }); });
+  go2.forEach(function (b) { b.addEventListener("click", function () { go(wrap(cur + Number(b.dataset.dir))); }); });
+  play.addEventListener("click", function () { stopped = !stopped; label(); });
+  t.addEventListener("scroll", update, { passive: true });
+  t.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hover = true; });
+  t.addEventListener("pointerleave", function () { hover = false; });
+  t.addEventListener("pointerdown", function (e) { done = 0; if (e.pointerType !== "mouse") touch = true; });
+  ["pointerup", "pointercancel"].forEach(function (n) { window.addEventListener(n, function () { touch = false; }); });
+  t.addEventListener("scroll", function () { done = 0; }, { passive: true, capture: true });
+  box.addEventListener("focusin", function (e) { keys = e.target.matches(":focus-visible"); });
+  box.addEventListener("focusout", function () { keys = false; });
+  if ("ResizeObserver" in window) { var ro = new ResizeObserver(function () { if (cur >= 0) fit(); }); Array.prototype.forEach.call(slides, function (s) { ro.observe(s); }); }
+  window.addEventListener("resize", function () { if (cur >= 0) { t.scrollLeft = left(cur); fit(); } });
+  new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }, { rootMargin: "-25% 0px -25% 0px" }).observe(t);
+  }
+  update();
+  box.classList.toggle("calm", mq.matches);
+  setInterval(function () {
+    var now = Date.now(), dt = last ? Math.min(250, now - last) : 0; last = now;
+    box.classList.toggle("calm", mq.matches);
+    if (mq.matches) return;
+    if (!paused()) done += dt;
+    draw();
+    if (done >= WAIT) go(wrap(cur + 1));
+  }, 100);
+});
+</script>
 </body>
 </html>
